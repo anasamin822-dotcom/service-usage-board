@@ -1,0 +1,31 @@
+{
+  "name": "service-usage-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Morning dashboard over 30 days of service usage data: what changed, what is broken, what it costs.",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node dist/server/index.js",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:client": "vite build",
+    "test": "node --test 'dist/tests/**/*.test.js'",
+    "dev": "npm run build:server && node scripts/dev.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
